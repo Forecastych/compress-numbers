@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Решение на Python для удаления соседних дубликатов, интерактивные примеры и 16 автотестов на pytest.">
+  <meta name="theme-color" content="#f6f2eb">
+  <title>compress_numbers · Тестовое задание</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="examples.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">[&nbsp;]</span>compress_numbers</a>
+      <nav aria-label="Разделы страницы">
+        <a href="#solution">Решение</a>
+        <a href="#tests">Автотесты</a>
+        <a class="repo-link" href="https://github.com/Forecastych/compress-numbers">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">Тестовое задание · Python / pytest</p>
+        <h1 id="page-title">Удаление<br> соседних<br class="wide-only"> <em>дубликатов</em></h1>
+        <p class="intro-text">Функция возвращает новый список с первым элементом каждой серии равных чисел и сохраняет порядок.</p>
+        <a class="primary" href="#solution">Смотреть решение <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <section class="demo" aria-labelledby="examples-title">
+        <h2 id="examples-title">Как это работает</h2>
+        <div class="example-options" role="group" aria-label="Выбор примера" hidden>
+          <button type="button" data-example="zero" aria-pressed="true">Нули</button>
+          <button type="button" data-example="runs" aria-pressed="false">Серии</button>
+          <button type="button" data-example="empty" aria-pressed="false">Пустой массив</button>
+        </div>
+
+        <div class="example-result" aria-live="polite" aria-atomic="true">
+          <div class="demo-line">
+            <p class="label">Вход</p>
+            <div class="array" id="numbers-input"><span aria-hidden="true" class="bracket">[</span><span class="token tone-0">0</span><del class="token duplicate tone-0">0</del><span class="token tone-1">1</span><del class="token duplicate tone-1">1</del><span class="token tone-2">0</span><span aria-hidden="true" class="bracket">]</span></div>
+          </div>
+          <div class="demo-line">
+            <p class="label">Результат</p>
+            <div class="array" id="numbers-output"><span aria-hidden="true" class="bracket">[</span><span class="token tone-0">0</span><span class="token tone-1">1</span><span class="token tone-2">0</span><span aria-hidden="true" class="bracket">]</span></div>
+          </div>
+          <p class="example-note" id="example-note">Последний ноль остаётся, потому что между нулями есть единица.</p>
+        </div>
+      </section>
+    </section>
+
+    <div class="details">
+      <section class="solution" id="solution" aria-labelledby="solution-title">
+        <h2 id="solution-title">Реализация</h2>
+        <p class="section-summary">На каждом шаге сравниваем число с последним сохранённым элементом.</p>
+        <div class="code-panel">
+          <div class="code-header">
+            <span>compress_numbers.py</span>
+            <a href="https://github.com/Forecastych/compress-numbers/blob/main/compress_numbers.py">Исходник <span aria-hidden="true">↗</span></a>
+          </div>
+          <pre tabindex="0" aria-label="Код функции"><code><span class="syntax-key">from</span> collections.abc <span class="syntax-key">import</span> Sequence
+
+<span class="syntax-key">def</span> <span class="syntax-name">compress_numbers</span>(
+    numbers: Sequence[int | float],
+) -&gt; list[int | float]:
+    compressed: list[int | float] = []
+
+    <span class="syntax-key">for</span> number <span class="syntax-key">in</span> numbers:
+        <span class="syntax-key">if not</span> compressed <span class="syntax-key">or</span> number != compressed[-1]:
+            compressed.append(number)
+
+    <span class="syntax-key">return</span> compressed</code></pre>
+        </div>
+        <p class="complexity"><code>O(n)</code> по времени · <code>O(1)</code> памяти без учёта результата</p>
+      </section>
+
+      <section class="tests" id="tests" aria-labelledby="tests-title">
+        <h2 id="tests-title">Автотесты</h2>
+        <p class="section-summary">16 сценариев с читаемыми именами в отчёте pytest.</p>
+        <div class="test-panel">
+          <ul class="test-list">
+            <li>Пустой список, один элемент и длинная серия</li>
+            <li>Порядок чисел и повторы через промежуток</li>
+            <li>Новый список и сохранение входных данных</li>
+            <li>Дробные числа, бесконечности и <code>NaN</code></li>
+          </ul>
+          <div class="run">
+            <p class="label">Запуск из корня репозитория</p>
+            <pre tabindex="0"><code>python -m pip install -r requirements-dev.txt
+python -m pytest -q</code></pre>
+          </div>
+          <div class="test-links">
+            <a href="https://github.com/Forecastych/compress-numbers/blob/main/test_compress_numbers.py">Код тестов <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Forecastych/compress-numbers/actions/workflows/tests.yml">Прогоны CI <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
